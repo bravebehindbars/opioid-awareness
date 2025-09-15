@@ -1,0 +1,831 @@
+/* ===== Base Styles ===== */
+:root {
+  --primary-color: #800080;
+  --secondary-color: #663399;
+  --text-color: #333333;
+  --light-bg: #f9f9f9;
+}
+
+body {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+/* ===== Typography ===== */
+h2 {
+  text-align: center;
+  font-weight: bold;
+  padding: 20px;
+  margin: 0;
+}
+
+h3, h4, h5, h6 {
+  font-weight: bold;
+  margin: 0;
+  padding: 20px;
+}
+
+h5 { font-size: 3em; }
+h4 { font-size: 2em; }
+h6 { 
+  color: black;
+  font-size: 3em;
+}
+
+/* h7 is not a valid HTML5 heading element - using a class instead */
+.h7 {
+  color: black;
+  font-weight: bold;
+  font-size: 2em;
+  margin: 0;
+  padding: 20px;
+  display: block;
+}
+
+/* Share Memory Section */
+#share-memory {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+#share-memory::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+#share-memory .card {
+  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+#share-memory .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+#share-memory .divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.5rem 0;
+  color: var(--primary-color);
+}
+
+#share-memory .divider::before,
+#share-memory .divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #dee2e6;
+}
+
+#share-memory .divider i {
+  margin: 0 15px;
+  font-size: 1.5rem;
+}
+
+#share-memory .form-control {
+  border: 1px solid #e9ecef;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+}
+
+#share-memory .form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(128, 0, 128, 0.15);
+  background-color: #fff;
+}
+
+#share-memory .form-floating>label {
+  color: #6c757d;
+  padding: 0.75rem 1.25rem;
+}
+
+#share-memory .form-floating>.form-control:focus~label,
+#share-memory .form-floating>.form-control:not(:placeholder-shown)~label {
+  color: var(--primary-color);
+  transform: scale(0.85) translateY(-0.5rem) translateX(0.75rem);
+}
+
+#share-memory .btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border: none;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(128, 0, 128, 0.2);
+}
+
+#share-memory .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(128, 0, 128, 0.3);
+}
+
+#share-memory .btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Stories & Voices Section */
+#stories-voices {
+    background: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+#stories-voices .card {
+    border: none;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+#stories-voices .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+#stories-voices .avatar {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+#stories-voices .card-body {
+    padding: 1.5rem;
+}
+
+#stories-voices .card-text {
+    color: #4a4a4a;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    position: relative;
+    padding-left: 1rem;
+}
+
+#stories-voices .card-text::before {
+    content: '"';
+    position: absolute;
+    left: -0.5rem;
+    top: -1rem;
+    font-size: 4rem;
+    color: rgba(128, 0, 128, 0.1);
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+#stories-voices .btn-outline-primary {
+    border-width: 2px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 0.25rem 1rem;
+    transition: all 0.3s ease;
+}
+
+#stories-voices .btn-outline-primary:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+#stories-voices .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--primary-color);
+}
+
+#stories-voices .divider::before,
+#stories-voices .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #dee2e6;
+}
+
+#stories-voices .divider i {
+    margin: 0 15px;
+    font-size: 1.5rem;
+}
+
+/* Submit Memorial Section */
+#submit-memorial {
+    background: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+}
+
+#submit-memorial .card {
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+#submit-memorial .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: var(--primary-color);
+}
+
+#submit-memorial .divider::before,
+#submit-memorial .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #dee2e6;
+}
+
+#submit-memorial .divider i {
+    margin: 0 15px;
+    font-size: 1.5rem;
+}
+
+#submit-memorial .form-control {
+    border: 1px solid #e9ecef;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+    height: auto;
+}
+
+#submit-memorial .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(128, 0, 128, 0.1);
+    background-color: #fff;
+}
+
+#submit-memorial .form-floating>label {
+    color: #6c757d;
+    padding: 0.75rem 1.25rem;
+}
+
+#submit-memorial .form-floating>.form-control:focus~label,
+#submit-memorial .form-floating>.form-control:not(:placeholder-shown)~label {
+    color: var(--primary-color);
+    transform: scale(0.85) translateY(-0.5rem) translateX(0.75rem);
+}
+
+#submit-memorial .btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(128, 0, 128, 0.2);
+}
+
+#submit-memorial .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(128, 0, 128, 0.3);
+}
+
+#submit-memorial .btn-primary:active {
+    transform: translateY(0);
+}
+
+#submit-memorial .form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+#submit-memorial .form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(128, 0, 128, 0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #share-memory .card-body {
+    padding: 2rem !important;
+  }
+  
+  #share-memory h2 {
+    font-size: 1.8rem;
+  }
+  
+  #share-memory .btn-primary {
+    width: 100%;
+  }
+}
+
+/* Custom heading class */
+.heading {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+    background: var(--primary-color);
+    color: white;
+    padding: 3rem 0 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-social {
+    margin-bottom: 2rem;
+}
+
+.footer-social a {
+    color: white;
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.footer-social a:hover {
+    transform: translateY(-3px);
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-bottom a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.footer-bottom a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* ===== Carousel Styles ===== */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+.carousel-control-prev {
+    left: 10px;
+    justify-content: flex-start;
+}
+
+.carousel-control-next {
+    right: 10px;
+    justify-content: flex-end;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.carousel-control-prev-icon::before,
+.carousel-control-next-icon::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.carousel-control-prev-icon::after,
+.carousel-control-next-icon::after {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.carousel-control-prev-icon::after {
+    content: '\f053'; /* fa-chevron-left */
+    margin-right: 2px;
+}
+
+.carousel-control-next-icon::after {
+    content: '\f054'; /* fa-chevron-right */
+    margin-left: 2px;
+}
+
+.carousel-control-prev:hover .carousel-control-prev-icon,
+.carousel-control-next:hover .carousel-control-next-icon {
+    transform: scale(1.1);
+}
+
+.carousel-control-prev:hover .carousel-control-prev-icon::before,
+.carousel-control-next:hover .carousel-control-next-icon::before {
+    opacity: 1;
+}
+
+.carousel-control-prev:hover .carousel-control-prev-icon::after,
+.carousel-control-next:hover .carousel-control-next-icon::after {
+    color: white;
+}
+
+/* Hide default Bootstrap icons */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-image: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 10%;
+    }
+    
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+        width: 2rem;
+        height: 2rem;
+    }
+}
+
+/* ===== Hero Section ===== */
+.hero-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+              url('../images/hero-bg.jpg') no-repeat center center/cover;
+  padding: 100px 20px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+}
+
+.hero-section h1 {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ===== Statistics Section ===== */
+.stat-card {
+  background: white;
+  border-left: 4px solid var(--primary-color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.stat-number {
+  color: var(--primary-color);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+/* ===== Warning Signs Section ===== */
+#warning-signs .card {
+  transition: transform 0.3s ease;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#warning-signs .card:hover {
+  transform: translateY(-5px);
+}
+
+#warning-signs .icon-wrapper {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  background: rgba(128, 0, 128, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#warning-signs ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+#warning-signs li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 10px;
+}
+
+#warning-signs li:before {
+  content: "•";
+  color: var(--primary-color);
+  font-weight: bold;
+  position: absolute;
+  left: -10px;
+}
+
+/* ===== Crisis Hotline ===== */
+#crisis-hotline {
+  background: linear-gradient(135deg, var(--primary-color), #6a0dad);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+#crisis-hotline .btn-light {
+  background: white;
+  color: var(--primary-color);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+#crisis-hotline .btn-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Prevention Section ===== */
+#prevention img {
+  max-height: 400px;
+  object-fit: cover;
+  width: 100%;
+}
+
+#prevention h3 {
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 60px 15px;
+  }
+  
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  
+  .stat-number {
+    font-size: 2.5rem;
+  }
+  
+  #warning-signs .card {
+    margin-bottom: 20px;
+  }
+}
+
+/* ===== Layout Components ===== */
+/* ===== Header ===== */
+header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 8rem 1rem;
+  text-align: center;
+  position: relative;
+}
+
+/* ===== Main Content ===== */
+main {
+  min-height: 60vh;
+}
+
+/* About Section */
+#about {
+  background-color: var(--light-bg);
+  padding: 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about1 {
+  margin-bottom: 1rem;
+}
+
+/* Memorial Section */
+.memorial {
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* Links */
+.link {
+  font-size: 1em;    
+  color: blue;     
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Carousel ===== */
+.carousel-inner img {        
+  height: 600px;      
+  object-fit: cover;   
+  object-position: center;
+  overflow: hidden;
+  position:relative;  
+}
+
+/* ===== Footer ===== */
+footer {
+  background: var(--secondary-color);
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ===== Accessibility ===== */
+.visually-hidden:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* ===== Media Queries ===== */
+/* Tablets */
+@media (max-width: 992px) {
+  header {
+    padding: 6rem 1rem;
+  }
+  
+  .carousel-inner img {
+    height: 300px;     
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 576px) {
+  .carousel-inner img {
+    height: 200px;      
+    object-fit: contain;
+  }
+
+  .carousel-caption h5 {
+    font-size: 1rem;   
+  }
+
+  .carousel-caption p {
+    font-size: 0.85rem;
+  }
+  
+  header {
+    padding: 4rem 1rem;
+  }
+  
+  .mem {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+/* Footer */
+footer {
+  background: #663399;
+  color: white;
+  text-align: center;
+  min-height: 75px;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+		
+.mem {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+		
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-image: none; /* remove Bootstrap’s default SVG */
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 50px;
+  height: 50px;
+  background-color: rgba(0,0,0,1); /* custom button bg */
+  border-radius: 50%;
+  top: 100%;
+  transform: translateY(-25%);
+  margin: 0 5rem 0 5rem;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  background-color: #3d0270; /* hover effect */
+}
+
+.endoverdose {
+  background-image: url("../images/endoverdose.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 300px; /* Ensure minimum height */
+  width: 100%;
+  display: block;
+}
+
+       
